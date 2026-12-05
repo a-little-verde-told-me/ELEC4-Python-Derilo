@@ -68,6 +68,54 @@ def display_students(students):
     print(f"\ntotal students: {len(students)}")
     print("================================================")
 
+# user input functions starts here
+def ask_text(question):
+    while True:
+        text = input(question).strip()
+        if text == "":
+            print("\n!!!!! this cannot be empty. !!!!!")
+        elif "|" in text:
+            print("\n!!!!! please do not use the | symbol. !!!!!")
+        else:
+            return text
+
+
+def ask_average(question):
+    while True:
+        try:
+            average = float(input(question))
+        except ValueError:
+            print("\n!!!!! invalid input, please type a number. !!!!!")
+            continue
+
+        if 0 <= average <= 100:
+            return average
+        print("\n!!!!! the average must be between 0 and 100. !!!!!")
+# user input functions ends here
+
+
+def find_student(students, student_id):
+    for student in students:
+        if student["id"].lower() == student_id.lower():
+            return student
+    return None
+
+
+def add_student(students):
+    student_id = ask_text("\nenter the student id: ")
+
+    if find_student(students, student_id):
+        print(f"\n!!!!! the id {student_id} already exists. !!!!!")
+        return
+
+    name = ask_text("enter the full name: ")
+    section = ask_text("enter the course/section: ")
+    average = ask_average("enter the general average: ")
+
+    students.append({"id": student_id, "name": name, "section": section, "average": average})
+    save_students(students)
+    print(f"\n{name} was added and saved.")
+
 def menu_options():
     print("\n========== STUDENT INFORMATION FILE SYSTEM ==========")
     print("1. Add a student")
@@ -84,7 +132,7 @@ def main():
         menu_options()
         choice = input("choose an option from 0 to 4: ").strip()
         if choice == "1":
-            print("add a student - coming soon")
+            add_student(students)
         elif choice == "2":
             display_students(students)
         elif choice == "3":
