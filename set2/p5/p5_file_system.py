@@ -126,7 +126,25 @@ def add_student(students):
     students.append({"id": student_id, "name": name, "section": section, "average": average})
     save_students(students)
     print(f"\n{name} was added and saved.")
-    
+
+def update_student(students):
+    student_id = ask_text("\nenter the student id to update: ")
+    student = find_student(students, student_id)
+
+    if student is None:
+        print(f"\n!!!!! no student found with the id {student_id}. !!!!!")
+        return
+
+    print("\ncurrent information:")
+    show_student(student)
+
+    print("\nenter the new information:")
+    student["name"] = ask_text("enter the full name: ")
+    student["section"] = ask_text("enter the course/section: ")
+    student["average"] = ask_average("enter the general average: ")
+
+    save_students(students)
+    print("\nthe student was updated and saved.")
 
 def menu_options():
     print("\n========== STUDENT INFORMATION FILE SYSTEM ==========")
@@ -150,7 +168,7 @@ def main():
         elif choice == "3":
             search_student(students)
         elif choice == "4":
-            print("update a student - coming soon")
+            update_student(students)
         elif choice == "0":
             print("closing file system.... byeeee!")
             break
