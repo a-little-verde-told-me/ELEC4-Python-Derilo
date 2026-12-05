@@ -68,6 +68,17 @@ def display_students(students):
     print(f"\ntotal students: {len(students)}")
     print("================================================")
 
+def search_student(students):
+    student_id = ask_text("\nenter the student id to search: ")
+    student = find_student(students, student_id)
+
+    if student is None:
+        print(f"\n!!!!! no student found with the id {student_id}. !!!!!")
+        return
+
+    print("\nstudent found:")
+    show_student(student)
+
 # user input functions starts here
 def ask_text(question):
     while True:
@@ -115,6 +126,7 @@ def add_student(students):
     students.append({"id": student_id, "name": name, "section": section, "average": average})
     save_students(students)
     print(f"\n{name} was added and saved.")
+    
 
 def menu_options():
     print("\n========== STUDENT INFORMATION FILE SYSTEM ==========")
@@ -136,7 +148,7 @@ def main():
         elif choice == "2":
             display_students(students)
         elif choice == "3":
-            print("search a student - coming soon")
+            search_student(students)
         elif choice == "4":
             print("update a student - coming soon")
         elif choice == "0":
