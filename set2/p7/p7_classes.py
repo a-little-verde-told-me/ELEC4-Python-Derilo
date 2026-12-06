@@ -38,3 +38,26 @@ class Student:
             self.name = new_name
         if new_grade is not None:
             self.set_grade(new_grade)
+
+class Section:
+    def __init__(self, name, subject):
+        self.name = name
+        self.subject = subject
+        self.students = []
+
+    def add_student(self, student):
+        self.students.append(student)
+
+    def list_students(self):
+        print(f"\n=============== SECTION {self.name} ===============")
+        self.subject.display_info()
+        for student in self.students:
+            student.display_info()
+        print(f"total students: {len(self.students)}")
+
+    def class_average(self):
+        total = 0
+        for student in self.students:
+            total += student.get_grade()
+        return total / len(self.students)
+# classes ends here
