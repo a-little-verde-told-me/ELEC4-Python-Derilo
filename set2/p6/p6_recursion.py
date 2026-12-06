@@ -67,6 +67,16 @@ def fibonacci_terms(n):
         return []
     return fibonacci_terms(n - 1) + [fibonacci(n)]
 
+# search
+# base case: an empty list means the target was not found (False), and a match with the first item means it was found (True)
+# recursive call: search(items[1:], target) looks at the rest of the list
+def search(items, target):
+    if len(items) == 0:
+        return False
+    if items[0] == target:
+        return True
+    return search(items[1:], target)
+
 # recursive functions ends here
 
 def menu_options():
@@ -93,7 +103,12 @@ def main():
             n = ask_whole_number("\nenter a number from 1 to 500: ", 1, 500)
             print(f"\nthe sum of 1 to {n} is {sum_numbers(n)}")
         elif choice == "4":
-            print("search: ")
+            items = ask_list_of_numbers("\nenter whole numbers separated by spaces: ")
+            target = ask_whole_number("enter the number to search: ", -1000000, 1000000)
+            if search(items, target):
+                print(f"\n{target} is in the list {items}")
+            else:
+                print(f"\n{target} is not in the list {items}")
         elif choice == "0":
             print("closing recursion toolkit.... byeeee!")
             break
