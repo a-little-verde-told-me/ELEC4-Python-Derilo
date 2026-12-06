@@ -10,7 +10,7 @@ class Subject:
         self.title = title
 
     def display_info(self):
-        print(f"subject : {self.code} - {self.title}")
+        print(f"{self.code} - {self.title}")
 
 
 class Student:
@@ -61,3 +61,36 @@ class Section:
             total += student.get_grade()
         return total / len(self.students)
 # classes ends here
+
+# main program
+def main():
+
+    subject = Subject("ELEc 4", "Elective Subject")
+    section = Section("IV-BSIT-B", subject)
+
+    student1 = Student("2024-001", "Lorde", 91)
+    student2 = Student("2024-002", "Fonzi", 89)
+    student3 = Student("2024-003", "Ethel Cain", 88)
+
+    section.add_student(student1)
+    section.add_student(student2)
+    section.add_student(student3)
+
+    section.list_students()
+
+    print("\nupdating Fonzi...")
+    student2.update_info(new_name="Fonzi", new_grade=90)
+
+    print("\ntrying an invalid grade for Fonzi...")
+    student1.set_grade(150)
+
+    try:
+        print(student1.__grade)
+    except AttributeError:
+        print("\nthe grade is private, it can only be read with get_grade().")
+
+    print("\nonce updated:")
+    section.list_students()
+    print(f"class average: {section.class_average():.2f}")
+
+main()
