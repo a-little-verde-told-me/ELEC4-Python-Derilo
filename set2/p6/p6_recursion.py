@@ -48,6 +48,27 @@ def sum_numbers(n):
         return 0
     return n + sum_numbers(n - 1)
 
+# fibonacci (the sequence is 0, 1, 1, 2, 3, 5, ...)
+# base case: the 1st number is 0 and the 2nd number is 1
+# recursive call: fibonacci(n - 1) + fibonacci(n - 2)
+def fibonacci(n):
+    if n == 1:
+        return 0
+    if n == 2:
+        return 1
+    return fibonacci(n - 1) + fibonacci(n - 2)
+
+
+# fibonacci_terms (gives the first n terms as a list, so the program can display them)
+# base case: when n is 0, the list is empty
+# recursive call: fibonacci_terms(n - 1) plus the nth number
+def fibonacci_terms(n):
+    if n == 0:
+        return []
+    return fibonacci_terms(n - 1) + [fibonacci(n)]
+
+# recursive functions ends here
+
 def menu_options():
     print("\n========== RECURSION TOOLKIT ==========")
     print("1. Factorial")
@@ -55,8 +76,6 @@ def menu_options():
     print("3. Sum of numbers from 1 to n")
     print("4. Search a number in a list")
     print("0. Exit")
-
-# recursive functions ends here
 
 # main program
 def main():
@@ -67,7 +86,9 @@ def main():
             n = ask_whole_number("\nenter a number from 0 to 500: ", 0, 500)
             print(f"\n{n}! = {factorial(n)}")
         elif choice == "2":
-            print("fibonacci: ")
+            n = ask_whole_number("\nhow many fibonacci terms (1 to 25)? ", 1, 25)
+            print(f"\nthe fibonacci number at position {n} is {fibonacci(n)}")
+            print(f"the first {n} terms are: {fibonacci_terms(n)}")
         elif choice == "3":
             n = ask_whole_number("\nenter a number from 1 to 500: ", 1, 500)
             print(f"\nthe sum of 1 to {n} is {sum_numbers(n)}")
