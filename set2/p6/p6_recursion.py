@@ -30,6 +30,23 @@ def ask_list_of_numbers(question):
             print("\n!!!!! invalid input, please type whole numbers only. !!!!!")
 # user input functions ends here
 
+# recursive functions starts here
+
+# factorial
+# base case: when n is 1 or less, the answer is 1
+# recursive call: n * factorial(n - 1)
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+
+# sum_numbers
+# base case: when n is 0 or less, the sum is 0
+# recursive call: n + sum_numbers(n - 1)
+def sum_numbers(n):
+    if n <= 0:
+        return 0
+    return n + sum_numbers(n - 1)
 
 def menu_options():
     print("\n========== RECURSION TOOLKIT ==========")
@@ -39,6 +56,7 @@ def menu_options():
     print("4. Search a number in a list")
     print("0. Exit")
 
+# recursive functions ends here
 
 # main program
 def main():
@@ -46,11 +64,13 @@ def main():
         menu_options()
         choice = input("choose an option from 0 to 4: ").strip()
         if choice == "1":
-            print("factorial: ")
+            n = ask_whole_number("\nenter a number from 0 to 500: ", 0, 500)
+            print(f"\n{n}! = {factorial(n)}")
         elif choice == "2":
             print("fibonacci: ")
         elif choice == "3":
-            print("sum of numbers: ")
+            n = ask_whole_number("\nenter a number from 1 to 500: ", 1, 500)
+            print(f"\nthe sum of 1 to {n} is {sum_numbers(n)}")
         elif choice == "4":
             print("search: ")
         elif choice == "0":
