@@ -1,3 +1,6 @@
 23-ln-5057|Ian Derilo|BSIT-B|91.0
-26-ln-2393|Kate DeGuzman|BSIT-B|93.0
-24-fw|extra|hell|99.0
+26-ln-2393|Kate Derilo|BSIT-B|95.0
+25-ln-4999|Yasified Villa|BSIT-B|92.0
+24-ln-3299|Ethel Cain|BSIT-B|99.0
+22-ln-0032|Carly Rae|BSIT-B|97.0
+21-ln-2018|Lorde|BSIT-B|100.0
